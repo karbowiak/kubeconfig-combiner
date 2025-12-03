@@ -29,11 +29,41 @@ When you run `kubeconfig-combiner` (default), it performs:
 
 This ensures your individual files and main config are always in sync!
 
-## Installation
+## Installation & Setup
 
-**Binary**: `~/.local/bin/kubeconfig-combiner`
+### 1. Install the binary
 
-**Fish shell integration**: `~/.config/fish/conf.d/kubeconfig-combiner.fish`
+Download the latest release for your platform from the [Releases page](https://github.com/karbowiak/kubeconfig-combiner/releases) and place it in your path (e.g., `~/.local/bin/`).
+
+Or build it from source:
+```bash
+make install
+```
+
+### 2. Shell Integration
+
+To enable automatic synchronization on shell startup, add the following to your shell's configuration file.
+
+**Zsh** (`~/.zshrc`):
+```bash
+if [ -x "$HOME/.local/bin/kubeconfig-combiner" ]; then
+    "$HOME/.local/bin/kubeconfig-combiner"
+fi
+```
+
+**Bash** (`~/.bashrc` or `~/.bash_profile`):
+```bash
+if [ -x "$HOME/.local/bin/kubeconfig-combiner" ]; then
+    "$HOME/.local/bin/kubeconfig-combiner"
+fi
+```
+
+**Fish** (`~/.config/fish/conf.d/kubeconfig-combiner.fish`):
+```fish
+if test -x ~/.local/bin/kubeconfig-combiner
+    ~/.local/bin/kubeconfig-combiner 2>/dev/null
+end
+```
 
 ## Usage
 
