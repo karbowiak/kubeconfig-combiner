@@ -1,0 +1,17 @@
+# Binaries
+kubeconfig-combiner
+
+# OS Specific
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Test artifacts
+test_kube/
+*.out
+*.test
